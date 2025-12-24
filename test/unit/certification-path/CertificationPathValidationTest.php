@@ -101,6 +101,16 @@ class CertificationPathValidationTest extends TestCase
             $validator->validate());
     }
 
+    public function testExplicitTrustAnchorWithIntermediateCertificate()
+    {
+        $config = PathValidationConfig::defaultConfig()->withTrustAnchor(
+            self::$_path->certificates()[1]);
+        $validator = new PathValidator(Crypto::getDefault(), $config,
+            ...[self::$_path->certificates()[2]]);
+        $this->assertInstanceOf(PathValidationResult::class,
+            $validator->validate());
+    }
+
     public function testValidateFailNoCerts()
     {
         $validator = new PathValidator(Crypto::getDefault(),
