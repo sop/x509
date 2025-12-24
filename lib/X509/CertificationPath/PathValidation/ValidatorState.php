@@ -173,7 +173,7 @@ class ValidatorState
         $state->_workingPublicKey = $tbsCert->subjectPublicKeyInfo();
         $state->_workingPublicKeyParameters = self::getAlgorithmParameters(
             $state->_workingPublicKey->algorithmIdentifier());
-        $state->_workingIssuerName = $tbsCert->issuer();
+        $state->_workingIssuerName = $tbsCert->subject();
         $state->_maxPathLength = $config->maxLength();
         return $state;
     }
